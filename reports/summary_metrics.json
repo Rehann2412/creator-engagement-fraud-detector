@@ -1,0 +1,29 @@
+{
+  "total_profiles": 1500,
+  "total_posts": 22500,
+  "flagged_mad_count": 271,
+  "flagged_zscore_count": 172,
+  "roi_tier_counts": {
+    "Consistent High-ROI": 1098,
+    "Flagged / High-Risk": 271,
+    "Moderate / Emerging": 131
+  },
+  "benchmark": {
+    "standard_zscore": {
+      "tp": 172,
+      "fp": 0,
+      "fn": 110,
+      "precision": 1.0,
+      "recall": 0.6099,
+      "f1_score": 0.7577
+    },
+    "modified_zscore_mad": {
+      "tp": 271,
+      "fp": 0,
+      "fn": 11,
+      "precision": 1.0,
+      "recall": 0.961,
+      "f1_score": 0.9801
+    }
+  }
+}
