@@ -317,20 +317,21 @@ function drawScatter(data) {
 
   const band = data.mad_band;
   if (band) {
-    ctx.fillStyle = "rgba(16, 185, 129, 0.14)";
+    ctx.fillStyle = "rgba(26, 127, 55, 0.10)";
     ctx.fillRect(pad.l, sy(band.high), pw, sy(band.low) - sy(band.high));
-    ctx.fillStyle = "rgba(245, 158, 11, 0.10)";
+    ctx.fillStyle = "rgba(154, 103, 0, 0.09)";
     ctx.fillRect(pad.l, sy(band.watch), pw, sy(band.high) - sy(band.watch));
   }
 
-  ctx.strokeStyle = "#1e293b";
-  ctx.font = "11px Inter, sans-serif";
-  ctx.fillStyle = "#94a3b8";
+  ctx.strokeStyle = "#eaeef2";
+  ctx.font = "11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillStyle = "#57606a";
   for (let y = 0; y <= 45; y += 10) {
     const py = sy(y);
     ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(W - pad.r, py); ctx.stroke();
     ctx.fillText(`${y}%`, 10, py + 4);
   }
+  ctx.fillStyle = "#1f2328";
   ctx.fillText("log10(Median Views)", W / 2 - 48, H - 8);
 
   scatterScreenPts = [];
@@ -340,21 +341,21 @@ function drawScatter(data) {
     scatterScreenPts.push({ px, py, id: p.creator_id });
 
     ctx.fillStyle = p.flagged_mad
-      ? "rgba(239, 68, 68, 0.78)"
+      ? "rgba(207, 34, 46, 0.78)"
       : p.true_regime === "legitimate_viral"
-      ? "rgba(16, 185, 129, 0.85)"
-      : "rgba(59, 130, 246, 0.45)";
+      ? "rgba(26, 127, 55, 0.85)"
+      : "rgba(9, 105, 218, 0.42)";
     ctx.beginPath();
     ctx.arc(px, py, p.flagged_mad ? 3.2 : 2.6, 0, Math.PI * 2);
     ctx.fill();
   });
 
-  ctx.fillStyle = "#3b82f6"; ctx.fillRect(pad.l + 8, 8, 9, 9);
-  ctx.fillStyle = "#cbd5e1"; ctx.fillText("Organic", pad.l + 22, 17);
-  ctx.fillStyle = "#10b981"; ctx.fillRect(pad.l + 78, 8, 9, 9);
-  ctx.fillStyle = "#cbd5e1"; ctx.fillText("Legit Viral", pad.l + 92, 17);
-  ctx.fillStyle = "#ef4444"; ctx.fillRect(pad.l + 162, 8, 9, 9);
-  ctx.fillStyle = "#cbd5e1"; ctx.fillText("Flagged Anomalous", pad.l + 176, 17);
+  ctx.fillStyle = "#0969da"; ctx.fillRect(pad.l + 8, 8, 9, 9);
+  ctx.fillStyle = "#1f2328"; ctx.fillText("Organic", pad.l + 22, 17);
+  ctx.fillStyle = "#1a7f37"; ctx.fillRect(pad.l + 78, 8, 9, 9);
+  ctx.fillStyle = "#1f2328"; ctx.fillText("Legit Viral", pad.l + 92, 17);
+  ctx.fillStyle = "#cf222e"; ctx.fillRect(pad.l + 162, 8, 9, 9);
+  ctx.fillStyle = "#1f2328"; ctx.fillText("Flagged Anomalous", pad.l + 176, 17);
 }
 
 function drawBenchmarkBars(benchmark) {
@@ -364,8 +365,8 @@ function drawBenchmarkBars(benchmark) {
   ctx.clearRect(0, 0, W, H);
 
   if (!benchmark || !benchmark.modified_zscore_mad) {
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "13px Inter, sans-serif";
+    ctx.fillStyle = "#57606a";
+    ctx.font = "13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
     ctx.fillText("Ground-truth labels unavailable for custom CSV benchmark.", 40, H / 2);
     return;
   }
@@ -382,11 +383,11 @@ function drawBenchmarkBars(benchmark) {
   const ph = H - pad.t - pad.b;
   const gw = (W - pad.l - pad.r) / 3;
 
-  ctx.font = "11.5px Inter, sans-serif";
-  ctx.fillStyle = "#64748b"; ctx.fillRect(pad.l, 12, 10, 10);
-  ctx.fillStyle = "#cbd5e1"; ctx.fillText("Classical Z-Score", pad.l + 15, 21);
-  ctx.fillStyle = "#10b981"; ctx.fillRect(pad.l + 135, 12, 10, 10);
-  ctx.fillStyle = "#cbd5e1"; ctx.fillText("Modified Z-Score (MAD)", pad.l + 150, 21);
+  ctx.font = "11.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillStyle = "#8b949e"; ctx.fillRect(pad.l, 12, 10, 10);
+  ctx.fillStyle = "#1f2328"; ctx.fillText("Classical Z-Score", pad.l + 15, 21);
+  ctx.fillStyle = "#1a7f37"; ctx.fillRect(pad.l + 135, 12, 10, 10);
+  ctx.fillStyle = "#1f2328"; ctx.fillText("Modified Z-Score (MAD)", pad.l + 150, 21);
 
   rows.forEach(([label, zv, mv], idx) => {
     const gx = pad.l + idx * gw + 28;
@@ -394,17 +395,17 @@ function drawBenchmarkBars(benchmark) {
     const zh = (zv / 108) * ph;
     const mh = (mv / 108) * ph;
 
-    ctx.fillStyle = "#64748b";
+    ctx.fillStyle = "#8b949e";
     ctx.fillRect(gx, pad.t + ph - zh, bw, zh);
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = "#1f2328";
     ctx.fillText(`${zv.toFixed(1)}%`, gx + 4, pad.t + ph - zh - 6);
 
-    ctx.fillStyle = "#10b981";
+    ctx.fillStyle = "#1a7f37";
     ctx.fillRect(gx + bw + 10, pad.t + ph - mh, bw, mh);
-    ctx.fillStyle = "#6ee7b7";
+    ctx.fillStyle = "#1a7f37";
     ctx.fillText(`${mv.toFixed(1)}%`, gx + bw + 14, pad.t + ph - mh - 6);
 
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = "#57606a";
     ctx.fillText(label, gx + 20, H - 12);
   });
 }
@@ -502,12 +503,12 @@ function drawTimeline(posts) {
   posts.forEach((p, i) => {
     const x = sx(i) - bw / 2;
     const h = (p.views / maxV) * ph;
-    ctx.fillStyle = "rgba(59, 130, 246, 0.35)";
+    ctx.fillStyle = "rgba(9, 105, 218, 0.25)";
     ctx.fillRect(x, pad.t + ph - h, bw, h);
   });
 
-  ctx.strokeStyle = "#10b981";
-  ctx.lineWidth = 2.2;
+  ctx.strokeStyle = "#1a7f37";
+  ctx.lineWidth = 2.1;
   ctx.beginPath();
   posts.forEach((p, i) => {
     const x = sx(i), y = syL(p.like_to_view * 100);
@@ -515,10 +516,10 @@ function drawTimeline(posts) {
   });
   ctx.stroke();
 
-  ctx.font = "11px Inter, sans-serif";
-  ctx.fillStyle = "#93c5fd"; ctx.fillText("Bars: Views", pad.l, 16);
-  ctx.fillStyle = "#6ee7b7"; ctx.fillText("Line: Like-to-View %", pad.l + 90, 16);
-  ctx.fillStyle = "#94a3b8"; ctx.fillText("Post #1 → #" + posts.length, W / 2 - 36, H - 8);
+  ctx.font = "11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillStyle = "#0969da"; ctx.fillText("Bars: Views", pad.l, 16);
+  ctx.fillStyle = "#1a7f37"; ctx.fillText("Line: Like-to-View %", pad.l + 90, 16);
+  ctx.fillStyle = "#57606a"; ctx.fillText("Post #1 → #" + posts.length, W / 2 - 36, H - 8);
 }
 
 el("scatter-canvas").addEventListener("click", (ev) => {

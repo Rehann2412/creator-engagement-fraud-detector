@@ -7,90 +7,92 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
-      <div>
-        <span class="badge">NumPy MAD · Pandas Rolling CV · FastAPI</span>
+  <main class="container">
+    <header class="page-header">
+      <div class="title-block">
         <h1>Creator Engagement Fraud &amp; Anomaly Detector</h1>
-        <p class="subtitle">Multi-signal creator audit separating organic viral growth from view-bots and engagement pods</p>
+        <p class="subtitle">
+          B.Tech CSE Project · Robust Modified Z-Score (MAD) vs. classical Z-Score across 1,500 creator profiles (22,500 posts)
+        </p>
       </div>
-      <div class="upload-box">
-        <label class="upload-btn" for="csv-file">Upload Custom CSV</label>
+      <div class="header-actions">
+        <a class="link-btn" href="https://github.com/Rehann2412/creator-engagement-fraud-detector" target="_blank" rel="noopener">Source (GitHub)</a>
+        <label class="link-btn primary-outline" for="csv-file">Upload CSV</label>
         <input id="csv-file" type="file" accept=".csv" class="hidden" />
-        <button id="reset-btn" class="reset-btn">Reset 1,500 Benchmark</button>
+        <button id="reset-btn" class="link-btn" type="button">Reset Benchmark</button>
       </div>
     </header>
 
-    <section class="kpis">
-      <div class="kpi-card">
-        <span class="kpi-label">Profiles Audited</span>
-        <strong class="kpi-value" id="kpi-total">--</strong>
-        <span class="kpi-sub" id="kpi-sub-posts">22,500 longitudinal posts</span>
+    <section class="metrics-grid" aria-label="Detection Summary">
+      <div class="metric-box">
+        <div class="metric-label">Profiles Audited</div>
+        <div class="metric-value" id="kpi-total">--</div>
+        <div class="metric-note" id="kpi-sub-posts">22,500 longitudinal posts</div>
       </div>
-      <div class="kpi-card danger">
-        <span class="kpi-label">Flagged Anomalous (MAD)</span>
-        <strong class="kpi-value" id="kpi-flagged">--</strong>
-        <span class="kpi-sub" id="kpi-z-compare">Classical Z-score caught: --</span>
+      <div class="metric-box">
+        <div class="metric-label">Flagged Anomalous (MAD)</div>
+        <div class="metric-value danger-text" id="kpi-flagged">--</div>
+        <div class="metric-note" id="kpi-z-compare">Classical Z-score caught: --</div>
       </div>
-      <div class="kpi-card accent">
-        <span class="kpi-label">Modified Z-Score F1</span>
-        <strong class="kpi-value" id="kpi-f1">--</strong>
-        <span class="kpi-sub" id="kpi-pr">Precision / Recall: --</span>
+      <div class="metric-box">
+        <div class="metric-label">Modified Z-Score F1</div>
+        <div class="metric-value success-text" id="kpi-f1">--</div>
+        <div class="metric-note" id="kpi-pr">Precision / Recall: --</div>
       </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Consistent High-ROI</span>
-        <strong class="kpi-value" id="kpi-high-roi">--</strong>
-        <span class="kpi-sub" id="kpi-moderate">Moderate / Emerging: --</span>
+      <div class="metric-box">
+        <div class="metric-label">Consistent High-ROI</div>
+        <div class="metric-value" id="kpi-high-roi">--</div>
+        <div class="metric-note" id="kpi-moderate">Moderate / Emerging: --</div>
       </div>
     </section>
 
-    <section class="controls-card">
-      <div class="control-group">
-        <div class="control-head">
+    <section class="card controls-panel" aria-label="Statistical Thresholds">
+      <div class="control-item">
+        <div class="control-top">
           <label for="mad-slider">Modified Z-Score (MAD) Cutoff</label>
-          <span class="mono" id="mad-val">3.5</span>
+          <code id="mad-val">3.5</code>
         </div>
         <input id="mad-slider" type="range" min="2.2" max="5.5" step="0.1" value="3.5" />
       </div>
-      <div class="control-group">
-        <div class="control-head">
+      <div class="control-item">
+        <div class="control-top">
           <label for="z-slider">Classical Z-Score Cutoff</label>
-          <span class="mono" id="z-val">3.0</span>
+          <code id="z-val">3.0</code>
         </div>
         <input id="z-slider" type="range" min="1.8" max="4.5" step="0.1" value="3.0" />
       </div>
-      <div class="control-group">
-        <div class="control-head">
+      <div class="control-item">
+        <div class="control-top">
           <label for="cv-slider">Max 7-Post Rolling CV (High-ROI)</label>
-          <span class="mono" id="cv-val">0.45</span>
+          <code id="cv-val">0.45</code>
         </div>
         <input id="cv-slider" type="range" min="0.20" max="0.80" step="0.02" value="0.45" />
       </div>
     </section>
 
-    <section class="grid-2">
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Anomaly Scatter Bands (Click any dot to inspect)</h2>
-          <span class="hint">log10(Median Views) vs. Peak Like-to-View %</span>
+    <section class="charts-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>Anomaly Scatter Bands (Click dot to inspect)</h2>
+          <span class="meta">log10(Median Views) vs. Peak Like-to-View %</span>
         </div>
         <canvas id="scatter-canvas" width="620" height="320"></canvas>
       </div>
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Z-Score vs. MAD Precision / Recall / F1</h2>
-          <span class="hint">Live sensitivity benchmark</span>
+      <div class="card">
+        <div class="card-header">
+          <h2>Classical Z-Score vs. Robust MAD</h2>
+          <span class="meta">Precision, Recall, and F1 comparison</span>
         </div>
         <canvas id="bench-canvas" width="560" height="320"></canvas>
       </div>
     </section>
 
-    <section class="grid-table">
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Creator Audit Explorer</h2>
+    <section class="explorer-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>Creator Audit Table</h2>
           <div class="filters">
-            <input id="search-input" type="text" placeholder="Search ID or niche..." />
+            <input id="search-input" type="text" placeholder="Filter ID or niche..." />
             <select id="tier-filter">
               <option value="all">All ROI Tiers</option>
               <option value="Flagged / High-Risk">Flagged / High-Risk</option>
@@ -119,16 +121,22 @@
         </div>
       </div>
 
-      <div class="panel">
-        <div class="panel-head">
-          <h2>15-Post Longitudinal Timeline</h2>
-          <span class="hint" id="detail-title">Select a creator</span>
+      <div class="card">
+        <div class="card-header">
+          <h2>15-Post Timeline</h2>
+          <span class="meta" id="detail-title">Select a creator</span>
         </div>
         <canvas id="timeline-canvas" width="480" height="230"></canvas>
-        <div id="detail-stats" class="detail-stats">Click any row or scatter dot to inspect post-level views, like-to-view rate, and rolling CV.</div>
+        <div id="detail-stats" class="detail-stats">
+          Select any creator row or scatter point to inspect post-level views, like-to-view rate, and rolling volatility.
+        </div>
       </div>
     </section>
-  </div>
+
+    <footer class="footer">
+      Implemented in Python, NumPy, Pandas, and Matplotlib by Rehan · Dual-mode FastAPI / Browser Evaluation
+    </footer>
+  </main>
   <script src="./app.js"></script>
 </body>
 </html>
