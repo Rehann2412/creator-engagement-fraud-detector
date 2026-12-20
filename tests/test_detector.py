@@ -88,3 +88,16 @@ def test_end_to_end_flags_obvious_engagement_pod():
     assert bool(pod_row["flagged_mad"]) is True
     assert pod_row["roi_tier"] == "Flagged / High-Risk"
     assert bench["modified_zscore_mad"]["recall"] == 1.0
+
+
+def test_zero_views_and_single_post_creator_are_finite():
+    df = pd.DataFrame(
+        [
+            {"creator_id": "ZERO", "post_idx": 0, "views": 0, "likes": 0, "comments": 0},
+            {"creator_id": "ONE", "post_idx": 0, "views": 1000, "likes": 50, "comments": 0},
+        ]
+    )
+    feat = engineer_post_features(df)
+    for col in ("like_to_view", "comment_to_view", "like_to_comment", "rolling_7_cv"):
+        assert np.all(np.isfinite(feat[col].to_numpy(dtype=float)))
+    assert feat.loc[feat["creator_id"] == "ONE", "rolling_7_cv"].iloc[0] == 0.0

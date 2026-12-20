@@ -51,3 +51,11 @@ def test_creator_filter_timeline_and_csv_upload():
     up = client.post("/api/upload-csv", json={"csv_text": csv_payload})
     assert up.status_code == 200
     assert up.json()["total_profiles"] == 2
+
+
+def test_missing_creator_and_invalid_csv_return_clean_errors():
+    missing = client.get("/api/creators/DOES_NOT_EXIST_999")
+    assert missing.status_code == 404
+
+    bad_csv = client.post("/api/upload-csv", json={"csv_text": "col_a,col_b,col_c\n1,2,3\n4,5,6\n"})
+    assert bad_csv.status_code == 400

@@ -34,7 +34,7 @@ class ScoreRequest(BaseModel):
 
 
 class CsvUploadRequest(BaseModel):
-    csv_text: str = Field(..., min_length=20)
+    csv_text: str = Field(..., min_length=20, max_length=2_000_000)
     mad_threshold: float = Field(default=3.5, ge=2.0, le=6.0)
     z_threshold: float = Field(default=3.0, ge=1.5, le=5.0)
     cv_cutoff: float = Field(default=0.45, ge=0.15, le=1.0)
